@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Glow Edit — Top Skincare Brands & Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF8F5;
+    --warm-white: #FFFFFF;
+    --blush: #F5EDE8;
+    --dusty-rose: #E8D5CC;
+    --clay: #C4A99A;
+    --mocha: #8B6B5E;
+    --espresso: #3D2B23;
+    --text-main: #2A1F1A;
+    --text-muted: #8B7B74;
+    --text-light: #B8A8A2;
+    --border: #EDE6E1;
+    --accent: #C4A99A;
+    --gold: #C9A96E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-main);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--espresso);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--clay); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+    color: var(--text-muted); text-decoration: none;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--espresso); }
+
+  /* HERO */
+  .hero {
+    min-height: 88vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 5rem 5rem 4rem;
+    gap: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -120px; top: -80px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: var(--blush);
+    opacity: 0.6;
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--clay); font-weight: 500;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--clay);
+  }
+  .hero-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 300; line-height: 1.1;
+    color: var(--espresso);
+    margin-bottom: 1.5rem;
+  }
+  .hero-heading em { font-style: italic; color: var(--mocha); }
+  .hero-sub {
+    color: var(--text-muted); font-size: 15px; font-weight: 300;
+    max-width: 380px; line-height: 1.8; margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--espresso); color: #FAF8F5;
+    font-family: 'DM Sans', sans-serif; font-size: 12px;
+    letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    padding: 14px 28px; text-decoration: none;
+    border: none; cursor: pointer; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--mocha); transform: translateY(-1px); }
+  .btn-primary svg { width: 14px; height: 14px; transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-card-stack {
+    position: relative; width: 340px; height: 400px;
+  }
+  .hero-stat-card {
+    position: absolute;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+  }
+  .hero-stat-card:nth-child(1) { top: 0; left: 0; width: 220px; }
+  .hero-stat-card:nth-child(2) { top: 90px; right: 0; width: 200px; }
+  .hero-stat-card:nth-child(3) { bottom: 40px; left: 20px; width: 260px; }
+  .stat-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+  .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--espresso); }
+  .stat-desc { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .hero-circle {
+    position: absolute; bottom: 0; right: 40px;
+    width: 120px; height: 120px;
+    border-radius: 50%; background: var(--blush);
+    border: 1px solid var(--dusty-rose);
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    text-align: center;
+  }
+  .hero-circle span:first-child { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--espresso); }
+  .hero-circle span:last-child { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--clay); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--espresso); color: #FAF8F5;
+    padding: 1.5rem 5rem;
+    display: flex; gap: 4rem; align-items: center;
+  }
+  .stat-item { flex: 1; }
+  .stat-item .num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; }
+  .stat-item .lbl { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--clay); margin-top: 2px; }
+  .stats-bar .divider { width: 1px; height: 48px; background: rgba(255,255,255,0.1); }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 5rem; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--clay); font-weight: 500; margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--clay); }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300; line-height: 1.2;
+    color: var(--espresso); margin-bottom: 0.5rem;
+  }
+  .section-heading em { font-style: italic; }
+  .section-sub { color: var(--text-muted); max-width: 520px; font-weight: 300; margin-bottom: 3.5rem; }
+
+  /* BRANDS GRID */
+  .brands-section { background: var(--warm-white); }
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+  }
+  .brand-card {
+    background: var(--warm-white);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .brand-card:hover { background: var(--cream); }
+  .brand-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--clay);
+    transition: width 0.35s ease;
+  }
+  .brand-card:hover::after { width: 100%; }
+  .brand-initial {
+    width: 52px; height: 52px;
+    border-radius: 50%; background: var(--blush);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; color: var(--mocha);
+    margin-bottom: 1.25rem;
+  }
+  .brand-name { font-size: 17px; font-weight: 500; color: var(--espresso); margin-bottom: 4px; }
+  .brand-origin { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--clay); margin-bottom: 1rem; }
+  .brand-desc { font-size: 13px; color: var(--text-muted); font-weight: 300; line-height: 1.7; margin-bottom: 1.25rem; }
+  .brand-tag {
+    display: inline-block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid var(--dusty-rose);
+    color: var(--mocha); margin-right: 6px; margin-bottom: 4px;
+  }
+
+  /* PRODUCTS SECTION */
+  .products-section { background: var(--cream); }
+  .products-filter {
+    display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;
+  }
+  .filter-btn {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 9px 20px; border: 1px solid var(--border); background: transparent;
+    color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--espresso); color: #FAF8F5; border-color: var(--espresso);
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+  .product-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    overflow: hidden; transition: transform 0.25s, box-shadow 0.25s;
+    display: flex; flex-direction: column;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(61,43,35,0.08); }
+  .product-img-area {
+    background: var(--blush);
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .product-img-area img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+  .product-card:hover .product-img-area img { transform: scale(1.04); }
+  .product-badge {
+    position: absolute; top: 14px; left: 14px;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px; font-weight: 500;
+  }
+  .badge-bestseller { background: var(--gold); color: #fff; }
+  .badge-new { background: var(--espresso); color: #FAF8F5; }
+  .badge-cult { background: var(--mocha); color: #FAF8F5; }
+  .product-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+  .product-brand { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--clay); margin-bottom: 4px; }
+  .product-name { font-size: 16px; font-weight: 500; color: var(--espresso); line-height: 1.3; margin-bottom: 8px; }
+  .product-type { font-size: 12px; color: var(--text-light); margin-bottom: 10px; }
+  .product-desc { font-size: 13px; color: var(--text-muted); font-weight: 300; line-height: 1.7; flex: 1; margin-bottom: 1.25rem; }
+  .product-stars { color: var(--gold); font-size: 13px; margin-bottom: 4px; }
+  .product-reviews { font-size: 11px; color: var(--text-light); }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.5rem; border-top: 1px solid var(--border);
+  }
+  .product-price { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--espresso); }
+  .btn-shop {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    padding: 10px 18px; background: var(--espresso); color: #FAF8F5;
+    text-decoration: none; transition: background 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-shop:hover { background: var(--mocha); }
+  .btn-shop svg { width: 12px; height: 12px; }
+
+  /* SKINCARE GUIDE */
+  .guide-section { background: var(--blush); }
+  .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .guide-steps { display: flex; flex-direction: column; gap: 0; }
+  .guide-step {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.75rem 0; border-bottom: 1px solid var(--dusty-rose);
+  }
+  .guide-step:first-child { border-top: 1px solid var(--dusty-rose); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300;
+    color: var(--clay); min-width: 40px; line-height: 1;
+  }
+  .step-content h4 { font-size: 15px; font-weight: 500; color: var(--espresso); margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: var(--text-muted); font-weight: 300; }
+  .guide-quote {
+    background: var(--warm-white); padding: 3rem;
+    border-left: 3px solid var(--clay);
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300;
+    font-style: italic; line-height: 1.5; color: var(--espresso); margin-bottom: 1.5rem;
+  }
+  .quote-author { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--clay); }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--espresso); color: #FAF8F5;
+    text-align: center; padding: 7rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    border: 1px solid rgba(196,169,154,0.15);
+  }
+  .cta-section::after {
+    content: '';
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 400px; height: 400px; border-radius: 50%;
+    border: 1px solid rgba(196,169,154,0.1);
+  }
+  .cta-eyebrow {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--clay); margin-bottom: 1.2rem; position: relative; z-index: 1;
+  }
+  .cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px); font-weight: 300; line-height: 1.2;
+    margin-bottom: 1.5rem; position: relative; z-index: 1;
+  }
+  .cta-heading em { font-style: italic; color: var(--clay); }
+  .cta-sub { color: rgba(250,248,245,0.6); max-width: 460px; margin: 0 auto 2.5rem; position: relative; z-index: 1; font-weight: 300; }
+  .btn-light {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #FAF8F5; color: var(--espresso);
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+    padding: 14px 28px; text-decoration: none; transition: background 0.2s;
+    position: relative; z-index: 1;
+  }
+  .btn-light:hover { background: var(--blush); }
+
+  /* FOOTER */
+  footer {
+    background: #2A1F1A; color: rgba(250,248,245,0.6);
+    padding: 4rem 5rem 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #FAF8F5; margin-bottom: 1rem; }
+  .footer-logo span { font-style: italic; color: var(--clay); }
+  .footer-tagline { font-size: 13px; font-weight: 300; max-width: 240px; line-height: 1.8; }
+  .footer-col h5 {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: #FAF8F5; margin-bottom: 1.25rem; font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul a { color: rgba(250,248,245,0.5); text-decoration: none; font-size: 13px; font-weight: 300; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--clay); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem; display: flex; justify-content: space-between;
+    font-size: 12px; color: rgba(250,248,245,0.3);
+  }
+  .footer-bottom a { color: var(--clay); text-decoration: none; }
+
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2.5rem; min-height: auto; }
+    .hero::before { display: none; }
+    .hero-card-stack { display: none; }
+    .stats-bar { padding: 1.5rem 1.5rem; gap: 1.5rem; flex-wrap: wrap; }
+    section { padding: 4rem 1.5rem; }
+    .guide-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cta-section { padding: 4rem 1.5rem; }
+    footer { padding: 3rem 1.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Glow <span>Edit</span></a>
+  <ul class="nav-links">
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#routine">Routine</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" style="padding-top: 5rem; padding-bottom: 4rem;">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Curated Skincare</div>
+    <h1 class="hero-heading">
+      Science-backed<br>
+      <em>glow</em> you<br>
+      can trust.
+    </h1>
+    <p class="hero-sub">
+      Expertly curated skincare brands and their bestselling products — all in one beautifully simple place.
+    </p>
+    <a href="#products" class="btn-primary">
+      Explore Products
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M2 8h12M9 3l5 5-5 5"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hero-stat-card">
+        <div class="stat-label">Brands Featured</div>
+        <div class="stat-value">12+</div>
+        <div class="stat-desc">Dermatologist loved</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-label">Avg. Rating</div>
+        <div class="stat-value">4.8★</div>
+        <div class="stat-desc">Verified reviews</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-label">Top Categories</div>
+        <div class="stat-value">8</div>
+        <div class="stat-desc">From serums to SPF</div>
+      </div>
+      <div class="hero-circle">
+        <span>100%</span>
+        <span>Honest picks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="num">50+</div><div class="lbl">Products curated</div></div>
+  <div class="divider"></div>
+  <div class="stat-item"><div class="num">12</div><div class="lbl">Top brands</div></div>
+  <div class="divider"></div>
+  <div class="stat-item"><div class="num">8</div><div class="lbl">Skin concerns covered</div></div>
+  <div class="divider"></div>
+  <div class="stat-item"><div class="num">4.8★</div><div class="lbl">Average rating</div></div>
+</div>
+
+<!-- BRANDS -->
+<section id="brands" class="brands-section">
+  <div class="section-eyebrow">The Edit</div>
+  <h2 class="section-heading">Top <em>Skincare</em> Brands</h2>
+  <p class="section-sub">From global powerhouses to cult indie labels — every brand earns its place through formulation quality and results.</p>
+  <div class="brands-grid">
+
+    <div class="brand-card">
+      <div class="brand-initial">E</div>
+      <div class="brand-name">Estée Lauder</div>
+      <div class="brand-origin">USA · Prestige Beauty</div>
+      <div class="brand-desc">One of the world's most powerful beauty empires. Home to the iconic Advanced Night Repair — the world's #1 bestselling serum, trusted by millions across 150+ countries.</div>
+      <span class="brand-tag">Anti-Aging</span>
+      <span class="brand-tag">Luxury</span>
+      <span class="brand-tag">Repair</span>
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-initial">C</div>
+      <div class="brand-name">COSRX</div>
+      <div class="brand-origin">South Korea · K-Beauty</div>
+      <div class="brand-desc">The K-beauty brand that conquered global skincare. Known for clean, minimal formulations at accessible prices. Their Snail Mucin Essence sells thousands of units every single day worldwide.</div>
+      <span class="brand-tag">K-Beauty</span>
+      <span class="brand-tag">Barrier Repair</span>
+      <span class="brand-tag">Gentle</span>
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-initial">C</div>
+      <div class="brand-name">Charlotte Tilbury</div>
+      <div class="brand-origin">UK · Luxury Beauty</div>
+      <div class="brand-desc">The UK's most beloved luxury beauty brand. Charlotte's Magic Cream has been a John Lewis and Sephora bestseller for years, combining skincare science with a universally flattering glow.</div>
+      <span class="brand-tag">Luxury</span>
+      <span class="brand-tag">Glow-Boosting</span>
+      <span class="brand-tag">Anti-Aging</span>
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-initial">L</div>
+      <div class="brand-name">Laneige</div>
+      <div class="brand-origin">South Korea · K-Beauty</div>
+      <div class="brand-desc">The hydration experts from Korea. Best known for the Lip Sleeping Mask — one of the highest-selling beauty products on earth — and their innovative water-science skincare technology.</div>
+      <span class="brand-tag">Hydration</span>
+      <span class="brand-tag">K-Beauty</span>
+      <span class="brand-tag">Sephora Fave</span>
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-initial">B</div>
+      <div class="brand-name">Beauty of Joseon</div>
+      <div class="brand-origin">South Korea · Heritage K-Beauty</div>
+      <div class="brand-desc">The brand that made the world fall in love with Korean SPF. Their Relief Sun was Boots' #1 K-beauty bestseller of 2025, selling one unit every 15 seconds. Rooted in traditional Korean beauty wisdom.</div>
+      <span class="brand-tag">SPF</span>
+      <span class="brand-tag">K-Beauty</span>
+      <span class="brand-tag">Brightening</span>
+    </div>
+
+    <div class="brand-card">
+      <div class="brand-initial">L</div>
+      <div class="brand-name">La Mer</div>
+      <div class="brand-origin">USA · Ultra-Luxury</div>
+      <div class="brand-desc">The most iconic luxury skincare brand in the world. The Crème de la Mer, born from a scientist's 12-year quest to heal burns, remains the ultimate symbol of prestige skincare.</div>
+      <span class="brand-tag">Ultra-Luxury</span>
+      <span class="brand-tag">Healing</span>
+      <span class="brand-tag">Iconic</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-section">
+  <div class="section-eyebrow">Bestsellers</div>
+  <h2 class="section-heading">Top <em>Recommended</em> Products</h2>
+  <p class="section-sub">Each product is chosen for its efficacy, formulation quality, and thousands of glowing reviews from real users.</p>
+
+  <div class="products-filter">
+    <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProducts('serum', this)">Serums</button>
+    <button class="filter-btn" onclick="filterProducts('moisturiser', this)">Moisturisers</button>
+    <button class="filter-btn" onclick="filterProducts('cleanser', this)">Cleansers</button>
+    <button class="filter-btn" onclick="filterProducts('spf', this)">SPF</button>
+    <button class="filter-btn" onclick="filterProducts('exfoliant', this)">Exfoliants</button>
+  </div>
+
+  <div class="products-grid" id="products-grid">
+
+    <!-- 1. Estée Lauder Advanced Night Repair -->
+    <div class="product-card" data-cat="serum">
+      <div class="product-img-area" style="background: #1a1a2e;">
+        <img src="https://m.media-amazon.com/images/I/41AYjyAcxcL.jpg" alt="Estée Lauder Advanced Night Repair Serum" loading="lazy"/>
+        <span class="product-badge badge-bestseller">Bestseller</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Estée Lauder</div>
+        <div class="product-name">Advanced Night Repair Serum</div>
+        <div class="product-type">Repair & Anti-Aging Serum</div>
+        <div class="product-desc">The world's #1 serum. Powered by ChronoluxCB™ Technology, it syncs with skin's natural repair process overnight — reducing fine lines, boosting radiance, and restoring hydration in just 4 weeks.</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-reviews">4.9 · 1,02,000 reviews</div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">₹1,749</div>
+        <a href="https://amzn.to/3RQlT8I" target="_blank" rel="noopener" class="btn-shop">
+          Shop Now
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 2. COSRX Snail Mucin Essence -->
+    <div class="product-card" data-cat="serum">
+      <div class="product-img-area" style="background: #e8f4f0;">
+        <img src="https://m.media-amazon.com/images/I/51o5RMwzOAL._SL1024_.jpg" alt="COSRX Snail Mucin 96 Power Essence" loading="lazy"/>
+        <span class="product-badge badge-bestseller">Bestseller</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">COSRX</div>
+        <div class="product-name">Advanced Snail 96 Mucin Power Essence</div>
+        <div class="product-type">Hydrating & Repair Essence</div>
+        <div class="product-desc">K-beauty's most-loved essence with 96% snail secretion filtrate. Repairs damaged skin, soothes irritation, and delivers glass-skin hydration. Sells thousands of units globally every month.</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-reviews">4.8 · 87,000 reviews</div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">₹2,295</div>
+        <a href="https://amzn.to/49Liy0I" target="_blank" rel="noopener" class="btn-shop">
+          Shop Now
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. The Face Shop Rice & Ceramide Moisturizing Cream -->
+    <div class="product-card" data-cat="moisturiser">
+      <div class="product-img-area" style="background: #f5e6d3;">
+        <img src="https://m.media-amazon.com/images/I/41nmh5g+upL._SL1000_.jpg" alt="Charlotte Tilbury Magic Cream" loading="lazy"/>
+        <span class="product-badge badge-cult">Cult Pick</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">The Face Shop</div>
+        <div class="product-name">The Face Shop Rice & Ceramide Moisturizing Cream with Rice Extracts for Skin Brightening</div>
+        <div class="product-type">Ceramide Moisturizer For Skin Barrier Repair</div>
+        <div class="product-desc">A highly moisturizing cream with rice water - creamy texture for long lasting smooth absorption without stickiness - contains rice extracts, rice bran oil, Ceramide, lecithin.</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-reviews">4.9 · 64,000 reviews</div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">₹936</div>
+        <a href="https://amzn.to/4g7WIIB" target="_blank" rel="noopener" class="btn-shop">
+          Shop Now
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 4. Laneige Lip Sleeping Mask -->
+    <div class="product-card" data-cat="moisturiser">
+      <div class="product-img-area" style="background: #fde8f0;">
+        <img src="https://m.media-amazon.com/images/I/41R7LCjddAL._SL1100_.jpg" alt="Laneige Lip Sleeping Mask" loading="lazy"/>
+        <span class="product-badge badge-bestseller">Bestseller</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Laneige</div>
+        <div class="product-name">Lip Sleeping Mask</div>
+        <div class="product-type">Overnight Lip Treatment</div>
+        <div class="product-desc">One of the highest-selling lip products on earth. This overnight mask with Berry Mix Complex™ intensely nourishes and renews dry lips while you sleep. A Sephora bestseller for 5+ years running.</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-reviews">4.9 · 1,40,000 reviews</div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">₹540</div>
+        <a href="https://amzn.to/4dW3G2b" target="_blank" rel="noopener" class="btn-shop">
+          Shop Now
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 5. Beauty of Joseon Relief Sun SPF -->
+    <div class="product-card" data-cat="spf">
+      <div class="product-img-area" style="background: #fffbe8;">
+        <img src="https://m.media-amazon.com/images/I/61DA-VH24GL._SL1500_.jpg" alt="Beauty of Joseon Relief Sun SPF 50+" loading="lazy"/>
+        <span class="product-badge badge-bestseller">Bestseller</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Beauty of Joseon</div>
+        <div class="product-name">Relief Sun: Rice + Probiotics SPF 50+</div>
+        <div class="product-type">Daily Lightweight Sunscreen</div>
+        <div class="product-desc">Boots' #1 K-beauty bestseller of 2025 — selling one unit every 15 seconds. This featherlight SPF 50+ with rice extract and probiotics leaves zero white cast and a glowing, skin-like finish.</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-reviews">4.9 · 93,000 reviews</div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">₹1,350</div>
+        <a href="https://amzn.to/4xgOCU8" target="_blank" rel="noopener" class="btn-shop">
+          Shop Now
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 6. Neutriderm Moisturising Lotion w/Vitamin E -->
+    <div class="product-card" data-cat="moisturiser">
+      <div class="product-img-area" style="background: #d4eae6;">
+        <img src="https://m.media-amazon.com/images/I/71tfh2CgsxL._SL1500_.jpg" alt="Luxury Healing Moisturiser" loading="lazy"/>
+        <span class="product-badge badge-cult">Luxury Icon</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">Neutriderm</div>
+        <div class="product-name">Neutriderm Moisturising Lotion w/Vitamin E</div>
+        <div class="product-type">Luxury Healing Moisturiser</div>
+        <div class="product-desc">The world's most famous luxury moisturiser. Powered by the proprietary Miracle Broth™ of sea kelp and 12 sea ingredients, it visibly heals, plumps, and restores the skin barrier like nothing else.</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-reviews">4.8 · 28,000 reviews</div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">₹977</div>
+        <a href="https://amzn.to/4ok19T0" target="_blank" rel="noopener" class="btn-shop">
+          Shop Now
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 7. The Ordinary Niacinamide 10% -->
+    <div class="product-card" data-cat="serum">
+      <div class="product-img-area" style="background: #f0f4f8;">
+        <img src="https://m.media-amazon.com/images/I/61RWNwIwreL._SL1500_.jpg" alt="The Ordinary Niacinamide 10% + Zinc 1%" loading="lazy"/>
+        <span class="product-badge badge-bestseller">Bestseller</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">The Ordinary</div>
+        <div class="product-name">Niacinamide 10% + Zinc 1%</div>
+        <div class="product-type">Pore & Blemish Serum</div>
+        <div class="product-desc">Arguably the most-sold serum on Amazon globally. This budget powerhouse reduces blemishes, visibly minimises pores, controls excess sebum, and evens out skin tone — all for under ₹700.</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-reviews">4.8 · 2,10,000 reviews</div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">₹600</div>
+        <a href="https://amzn.to/4uqPyD5" target="_blank" rel="noopener" class="btn-shop">
+          Shop Now
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- 8. The Face Shop Rice Water Bright Cleansing foam -->
+    <div class="product-card" data-cat="cleanser">
+      <div class="product-img-area" style="background: #f8f3ec;">
+        <img src="https://m.media-amazon.com/images/I/51y5Jb7AijL._SL1500_.jpg" alt="Tatcha The Rice Wash Cleanser" loading="lazy"/>
+        <span class="product-badge badge-new">Top Pick</span>
+      </div>
+      <div class="product-body">
+        <div class="product-brand">The Face Shop</div>
+        <div class="product-name">The Face Shop Rice Water Bright Cleansing foam</div>
+        <div class="product-type">Cleansing Foam</div>
+        <div class="product-desc">Korean Skin Care Products For all skin types</div>
+        <div class="product-stars">★★★★★</div>
+        <div class="product-reviews">4.8 · 31,000 reviews</div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">₹829</div>
+        <a href="https://amzn.to/4eu8HyZ" target="_blank" rel="noopener" class="btn-shop">
+          Shop Now
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROUTINE GUIDE -->
+<section id="routine" class="guide-section">
+  <div class="guide-grid">
+    <div>
+      <div class="section-eyebrow">The Basics</div>
+      <h2 class="section-heading">Your <em>Daily</em><br>Routine</h2>
+      <p class="section-sub" style="margin-bottom: 2.5rem;">Skincare doesn't need to be complicated. Master these five steps and your skin will thank you.</p>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Cleanse</h4>
+            <p>Start with a gentle, non-stripping cleanser to remove impurities without disrupting your barrier. Once in the morning, once at night.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Tone & Treat</h4>
+            <p>Apply any water-based serums or toners. Hyaluronic acid serums go on damp skin for best absorption.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Actives</h4>
+            <p>Vitamin C in the morning for antioxidant protection. Retinol or AHAs/BHAs at night — never both at once.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>Moisturise</h4>
+            <p>Lock in all your previous layers with a moisturiser suited to your skin type. This seals hydration and supports barrier function.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <h4>SPF (AM Only)</h4>
+            <p>The single most impactful anti-aging step. Apply SPF 30–50+ every single morning as the final step. Rain or shine.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="guide-quote">
+        <p class="quote-text">"The best skincare routine is one you can consistently follow every day — simplicity beats complexity."</p>
+        <div class="quote-author">— Dr. Whitney Bowe, Dermatologist</div>
+      </div>
+      <div style="margin-top: 2rem; background: var(--warm-white); padding: 2rem; border: 1px solid var(--dusty-rose);">
+        <div style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--clay); margin-bottom: 1rem;">Quick skin cheat sheet</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div style="font-size: 13px;"><strong style="color: var(--espresso); display: block; margin-bottom: 2px;">Dry Skin</strong><span style="color: var(--text-muted);">Ceramides + Hyaluronic Acid</span></div>
+          <div style="font-size: 13px;"><strong style="color: var(--espresso); display: block; margin-bottom: 2px;">Oily Skin</strong><span style="color: var(--text-muted);">BHA + Niacinamide</span></div>
+          <div style="font-size: 13px;"><strong style="color: var(--espresso); display: block; margin-bottom: 2px;">Sensitive</strong><span style="color: var(--text-muted);">Minimal + Fragrance-Free</span></div>
+          <div style="font-size: 13px;"><strong style="color: var(--espresso); display: block; margin-bottom: 2px;">Aging</strong><span style="color: var(--text-muted);">Retinol + Vitamin C</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-eyebrow">Start Today</div>
+  <h2 class="cta-heading">Your best skin<br>is <em>one step</em> away.</h2>
+  <p class="cta-sub">Explore our full curated collection of skincare products, backed by dermatologists and real results.</p>
+  <a href="#products" class="btn-light">
+    Browse All Products
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Glow <span>Edit</span></div>
+      <p class="footer-tagline">Carefully curated skincare recommendations you can trust — backed by science, loved by skin.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#brands">All Brands</a></li>
+        <li><a href="#products">Bestsellers</a></li>
+        <li><a href="#routine">Skincare Guide</a></li>
+        <li><a href="#">Ingredient Library</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Skin Type</h5>
+      <ul>
+        <li><a href="#">Dry Skin</a></li>
+        <li><a href="#">Oily Skin</a></li>
+        <li><a href="#">Combination</a></li>
+        <li><a href="#">Sensitive</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Affiliate Disclosure</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Glow Edit. All rights reserved.</span>
+    <span>Built with ♥ for skincare lovers · <a href="#">Affiliate Disclosure</a></span>
+  </div>
+</footer>
+
+<script>
+  function filterProducts(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Smooth fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.product-card, .brand-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
